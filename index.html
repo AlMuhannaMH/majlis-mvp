@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Friday Majlis & Gathering Coordinator</title> <style> body { font-family: system-ui, sans-serif; background: #f0fdf4; color: #1e293b; max-width: 520px; margin: 40px auto; padding: 20px; } .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); } h1 { color: #065f46; margin-top: 0; font-size: 22px; } label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; } input, select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; } button { margin-top: 18px; width: 100%; background: #059669; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; } button:hover { background: #047857; } #status { margin-top: 14px; font-weight: bold; color: #065f46; text-align: center; } </style> </head> <body>
+
+<div class="card">
+
+<h1>Friday Majlis RSVP & Task Board</h1> <p>Confirm your attendance and claim a hospitality item for this Thursday night.</p>
+
+<form id="rsvpForm">
+
+<label>Your Full Name</label>
+
+<input type="text" id="guestName" placeholder="e.g., Ahmed Al-Mansoor" required>
+
+<label>WhatsApp Number</label>
+
+<input type="text" id="phone" placeholder="+9665XXXXXXXX" required>
+
+<label>What Will You Bring? (Task Claim)</label>
+
+<select id="taskItem">
+
+<option value="Arabic Coffee & Cardamom">Arabic Coffee & Cardamom</option>
+
+<option value="Medjool / Khalas Dates">Medjool / Khalas Dates</option>
+
+<option value="Bottled Water & Tea">Bottled Water & Tea</option>
+
+<option value="Just Attending (Guest)">Just Attending (Guest)</option> </select>
+
+<button type="submit">Confirm RSVP & Claim Task</button>
+
+</form>
+
+<div id="status"></div>
+
+</div> <script> document.getElementById('rsvpForm').addEventListener('submit', function(e) { e.preventDefault(); const name = document.getElementById('guestName').value; const task = document.getElementById('taskItem').value; document.getElementById('status').innerText = "JazakAllah Khair, " + name + "! Locked in: " + task; }); </script> </body> </html>
