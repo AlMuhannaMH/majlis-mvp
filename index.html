@@ -47,7 +47,7 @@
 
 const SUPABASE_URL = "https://tgnffwkzjwauwqkgdcyl.supabase.co";
 
-const SUPABASE_ANON_KEY = "sb_secret_60sm4AmqPrR-9aKOfNU-Rw_8LfN4pvo";
+const SUPABASE_ANON_KEY = "sb_publishable_XErZ-X9a2eHlJBauYbg3lw_-saHs8cP";
 
 document.getElementById('rsvpForm').addEventListener('submit', async function(e) { e.preventDefault();
 
@@ -55,7 +55,7 @@ const statusDiv = document.getElementById('status');
 
 statusDiv.innerText = "Saving to database...";
 
-const response = await fetch(`${SUPABASE_URL}/rest/v1/majlis_rsvps`, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json",
+const response = await fetch(`${SUPABASE_URL}/rest/v1/majlis-db`, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json",
 
 "Prefer": "return=minimal"
 
