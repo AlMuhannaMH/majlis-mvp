@@ -42,4 +42,24 @@
 
 <div id="status"></div>
 
-</div> <script> document.getElementById('rsvpForm').addEventListener('submit', function(e) { e.preventDefault(); const name = document.getElementById('guestName').value; const task = document.getElementById('taskItem').value; document.getElementById('status').innerText = "JazakAllah Khair, " + name + "! Locked in: " + task; }); </script> </body> </html>
+</div> 
+<script>
+
+const SUPABASE_URL = "https://tgnffwkzjwauwqkgdcyl.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_secret_60sm4AmqPrR-9aKOfNU-Rw_8LfN4pvo";
+
+document.getElementById('rsvpForm').addEventListener('submit', async function(e) { e.preventDefault();
+
+const statusDiv = document.getElementById('status');
+
+statusDiv.innerText = "Saving to database...";
+
+const response = await fetch(`${SUPABASE_URL}/rest/v1/majlis_rsvps`, { method: "POST", headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json",
+
+"Prefer": "return=minimal"
+
+}, body: JSON.stringify({ guest_name: document.getElementById('guestName').value, whatsapp_phone: document.getElementById('phone').value, claimed_task: document.getElementById('taskItem').value }) });
+
+if (response.ok) { statusDiv.innerText = "Saved! Check your Supabase Table Editor to see your row."; document.getElementById('rsvpForm').reset(); } else { statusDiv.innerText = "Error saving. Check your Supabase URL and Key."; } }); </script>
+</body> </html>
